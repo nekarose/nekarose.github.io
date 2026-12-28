@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미친 게임 기획실</title>
+<meta name="description" content="AI로 일단 만들고 보는 게임들. 앱과 웹에서 바로 해볼 수 있는 게임을 모았습니다.">
+<link rel="canonical" href="https://nekarose.github.io/madgames/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nekarose.github.io/madgames/">
+<meta property="og:title" content="미친 게임 기획실">
+<meta property="og:description" content="계획 없음. 일단 만들고 봄. 바로 해볼 수 있는 게임 모음">
+<meta property="og:image" content="https://nekarose.github.io/madgames/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF3B1F">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#FF3B1F;--dot:#E32D12;--yellow:#FFD400;--blue:#12B5FF;--ink:#111}
+*{box-sizing:border-box} html,body{margin:0}
+body{background:var(--yellow);color:var(--ink);font:500 16px/1.5 "Gothic A1","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all}
+h1,h2,h3,.b{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;margin:0}
+header{background:radial-gradient(var(--dot) 26%,transparent 28%) 0 0/16px 16px,var(--red);border-bottom:5px solid var(--ink);
+ text-align:center;padding:28px 16px 30px}
+header img{width:132px;height:132px;border-radius:50%;border:5px solid var(--ink);display:block;margin:0 auto 14px}
+h1{color:#fff;font-size:clamp(38px,11vw,54px);line-height:1.1;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+header p{margin:10px 0 0;color:var(--yellow);font-size:21px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+main{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+h2{font-size:27px;margin:0 0 14px}
+section+section{margin-top:40px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;margin:0 0 22px}
+.card>img{display:block;width:100%;height:auto;object-fit:cover;border-bottom:4px solid var(--ink);background:var(--ink)}
+.t{padding:14px 16px 18px}
+h3{font-size:27px;line-height:1.2}
+.t p{margin:5px 0 14px}
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+.b{display:inline-flex;align-items:center;min-height:46px;padding:6px 15px 3px;border:3px solid var(--ink);border-radius:12px;
+ box-shadow:3px 3px 0 var(--ink);font-size:19px;text-decoration:none;color:var(--ink);background:var(--yellow)}
+.b.app{background:var(--ink);color:#fff}
+.b.v{background:#fff}
+.b:active{transform:translate(3px,3px);box-shadow:none}
+a:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.row{display:flex}
+.row>img{width:38%;height:auto;align-self:stretch;border-bottom:0;border-right:4px solid var(--ink)}
+.row .t{flex:1;min-width:0;padding:12px 14px 14px}
+.row h3{font-size:22px}.row p{font-size:15px;margin:3px 0 10px}.row .b{font-size:17px;min-height:44px;padding:6px 14px 3px}
+.note{margin:0 0 16px}
+footer{text-align:center}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
+footer a{color:var(--ink);font-weight:700;padding:11px 10px}
+@media (min-width:480px){.row>img{width:42%}}
+</style></head>
+<body>
+<header>
+  <img src="img/logo.png" width="132" height="132" alt="">
+  <h1 data-en="Mad Game Lab">미친 게임 기획실</h1>
+  <p class="h" style="font-family:'Black Han Sans',sans-serif" data-en="No plan. Just build it.">계획 없음. 일단 만들고 봄.</p>
+</header>
+<main>
+  <section>
+    <h2 data-en="Play now">지금 해볼 수 있는 게임</h2>
+    <article class="card">
+      <img src="img/raftrush.jpg" width="1024" height="500" alt="">
+      <div class="t">
+        <h3 data-en="Raft Rush">Raft Rush: 급류 래프팅</h3>
+        <p data-en="Ride a rubber raft down a wild canyon. Try one river in your browser, or get the full game on iPhone.">고무보트로 협곡 급류를 타고 내려가는 래프팅 게임. 웹에서 한 코스를 타 보고, 아이폰에서는 앱으로 즐길 수 있어요.</p>
+        <div class="btns">
+          <a class="b" id="raftweb" href="https://nekarose.github.io/gyeokryu-site/play/" data-en="Play in browser">웹에서 체험하기</a>
+          <a class="b app" id="raftapp" href="https://apps.apple.com/app/id6852004607">App Store</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/lasttrain.jpg" width="1024" height="500" alt="">
+      <div class="t">
+        <h3 data-en="Last Train (Korean only)">막차</h3>
+        <p data-en="Escape a closed subway station. The puzzles are in Korean.">문 닫힌 지하철역에서 빠져나가는 방탈출 게임. 설치 없이 웹에서 바로 할 수 있어요.</p>
+        <div class="btns"><a class="b" href="https://nekarose.github.io/lasttrain/" data-en="Play in browser">웹에서 플레이</a></div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2 data-en="Watch first">아직은 영상으로만</h2>
+    <p class="note" data-en="Want to play one of these? Leave a comment on its video. If enough people ask, we'll share a link.">해보고 싶은 게임은 영상에 댓글로 알려 주세요. 많으면 링크를 공개할게요.</p>
+    <article class="card row">
+      <img src="img/jaguar.jpg" width="480" height="480" alt="">
+      <div class="t"><h3 data-en="Jaguar Hunt">재규어 사냥 게임</h3><p data-en="Stalk through the grass, then sprint.">초원에 숨어 다가가다 단숨에 질주</p>
+      <a class="b v" href="https://www.youtube.com/shorts/SL5AmFkassg" data-en="Watch video">영상 보기</a></div>
+    </article>
+    <article class="card row">
+      <img src="img/santa.jpg" width="480" height="480" alt="">
+      <div class="t"><h3 data-en="Santa Delivery">산타 배달 게임</h3><p data-en="Fly the sleigh, drop gifts down chimneys.">썰매로 날면서 굴뚝에 선물 던져 넣기</p>
+      <a class="b v" href="https://www.youtube.com/shorts/4NZg_WJcfoI" data-en="Watch video">영상 보기</a></div>
+    </article>
+    <article class="card row">
+      <img src="img/zanka.jpg" width="480" height="480" alt="">
+      <div class="t"><h3 data-en="Zanka">잔화</h3><p data-en="One samurai against a lava demon.">용암 괴물과 맞붙는 사무라이 액션</p>
+      <a class="b v" href="https://www.youtube.com/shorts/xYbDF7dSUqs" data-en="Watch video">영상 보기</a></div>
+    </article>
+  </section>
+</main>
+<footer style="padding:0 16px 40px">
+  <nav>
+    <a href="https://www.instagram.com/nowlabs77/">Instagram</a>
+    <a href="https://www.threads.com/@hackj12">Threads</a>
+    <a href="https://www.youtube.com/@madgameplan">YouTube</a>
+    <a href="https://www.tiktok.com/@nowlabs">TikTok</a>
+    <a href="https://nekarose.github.io/games/" data-en="Dumbo games">덤보 게임</a>
+  </nav>
+</footer>
+<script>
+if (!/^ko\b/i.test(navigator.language || "")) {
+  document.documentElement.lang = "en";
+  document.querySelectorAll("[data-en]").forEach(function (e) { e.textContent = e.dataset.en; });
+}
+// iPhone·iPad(맥으로 표시되지만 터치가 됨)는 App Store 를 먼저
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) raftweb.before(raftapp);
+</script>
+</body></html>

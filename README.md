@@ -15,6 +15,8 @@
   아이콘은 `assets/icons/`(App Store 256px), 로고는 `assets/nowlabs.png`. Play 버튼은 공개 Play 페이지가 있는 앱에만 단다.
   원본은 `~/project/promotion`에서 관리한다.
 
+- `madgames/` — 미친 게임 기획실 게임 모음(인스타 nowlabs77·쓰레드 hackj12·유튜브 @madgameplan 프로필 링크). 게임을 공개하면 「지금 해볼 수 있는 게임」으로 카드를 옮긴다.
+
 ## 앱별 페이지
 
 - `jigeum-caffeine/version.json` — 지금, 카페인 업데이트 안내용 최신 버전.
