@@ -47,6 +47,10 @@ a:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .guide{display:flex;align-items:center;gap:14px;background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:10px;margin:0 0 32px;color:var(--ink);text-decoration:none}
 .guide img{width:84px;height:84px;object-fit:cover;object-position:60% 30%;border:3px solid var(--ink);border-radius:12px;flex:none}
 .guide b{display:block;font:400 24px/1.2 "Black Han Sans","Apple SD Gothic Neo",sans-serif}.guide span{min-width:0}.guide:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+[hidden]{display:none!important}
+.tabs{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;background:var(--yellow);margin:0 -16px 18px;padding:10px 16px}
+.tabs a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 5px 2px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:400 17px/1 "Black Han Sans","Apple SD Gothic Neo",sans-serif;text-decoration:none}
+.tabs a[aria-current]{background:var(--ink);color:#fff}
 footer{text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
 footer a{color:var(--ink);font-weight:700;padding:11px 10px}
@@ -60,28 +64,12 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
 </header>
 <main>
   <a class="guide" data-goatcounter-click="madgames/character" href="character/"><img src="character/img/new.jpg" width="84" height="84" alt=""><span><b data-en="Make a 3D game character">게임 캐릭터 따라 만들기</b><i style="font-style:normal" data-en="Six copy-and-paste prompts (in Korean)">복사해서 쓰는 요청문 6개</i></span></a>
+  <nav class="tabs" id="tabs" aria-label="게임 종류" hidden>
+    <a href="#all" data-en="All">전체</a><a href="#sports" data-en="Sports">스포츠</a><a href="#action" data-en="Action">액션</a><a href="#escape" data-en="Escape">방탈출</a><a href="#silly" data-en="Silly">병맛</a>
+  </nav>
   <section>
-    <h2 data-en="Play now">지금 해볼 수 있는 게임</h2>
-    <article class="card">
-      <video src="clip/yuja.mp4" poster="img/yuja.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <div class="t">
-        <h3 data-en="Yuja on Wheels">바퀴 달린 유자</h3>
-        <p data-en="Roller-skate down a wet seaside road. Grind barriers, jump off ramps and beat your rival to the bottom.">비 갠 바닷가 내리막을 롤러스케이트로 달리는 게임. 분리대를 타고 도약대에서 뛰며 라이벌보다 먼저 내려가세요. 설치 없이 웹에서 바로 할 수 있어요.</p>
-        <div class="btns"><a class="b" data-goatcounter-click="madgames/yuja" href="https://nekarose.github.io/yuja/" data-en="Play in browser">웹에서 플레이</a></div>
-      </div>
-    </article>
-    <article class="card">
-      <video src="clip/wondercats.mp4" poster="img/wondercats.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <div class="t">
-        <h3 data-en="Go! Wondercats (Korean only)">아자! 원더캣츠</h3>
-        <p data-en="Be the volleyball coach. Call every serve, attack and block. The menus are in Korean.">서브도 공격도 블로킹도 매번 지시하는 여자 배구 감독 게임. 설치 없이 웹에서 바로 할 수 있어요.</p>
-        <div class="btns">
-          <a class="b" data-goatcounter-click="madgames/wondercats" href="https://nekarose.github.io/wondercats/" data-en="Play in browser">웹에서 플레이</a>
-          <a class="b v" href="https://www.youtube.com/shorts/C7tV8QI821Y" data-en="Watch video">영상 보기</a>
-        </div>
-      </div>
-    </article>
-    <article class="card">
+    <h2 data-en="Play now">지금 바로 해보기</h2>
+    <article class="card" data-g="sports">
       <video src="clip/shorttrack.mp4" poster="img/shorttrack.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
         <h3 data-en="Short Track (Korean only)">쇼트트랙</h3>
@@ -92,7 +80,7 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
         </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-g="sports">
       <video src="clip/raftrush.mp4" poster="img/raftrush.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
         <h3 data-en="Raft Rush">Raft Rush: 급류 래프팅</h3>
@@ -103,7 +91,26 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
         </div>
       </div>
     </article>
-    <article class="card">
+    <article class="card" data-g="sports">
+      <video src="clip/wondercats.mp4" poster="img/wondercats.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="t">
+        <h3 data-en="Go! Wondercats (Korean only)">아자! 원더캣츠</h3>
+        <p data-en="Be the volleyball coach. Call every serve, attack and block. The menus are in Korean.">서브도 공격도 블로킹도 매번 지시하는 여자 배구 감독 게임. 설치 없이 웹에서 바로 할 수 있어요.</p>
+        <div class="btns">
+          <a class="b" data-goatcounter-click="madgames/wondercats" href="https://nekarose.github.io/wondercats/" data-en="Play in browser">웹에서 플레이</a>
+          <a class="b v" href="https://www.youtube.com/shorts/C7tV8QI821Y" data-en="Watch video">영상 보기</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-g="sports">
+      <video src="clip/yuja.mp4" poster="img/yuja.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="t">
+        <h3 data-en="Yuja on Wheels">바퀴 달린 유자</h3>
+        <p data-en="Roller-skate down a wet seaside road. Grind barriers, jump off ramps and beat your rival to the bottom.">비 갠 바닷가 내리막을 롤러스케이트로 달리는 게임. 분리대를 타고 도약대에서 뛰며 라이벌보다 먼저 내려가세요. 설치 없이 웹에서 바로 할 수 있어요.</p>
+        <div class="btns"><a class="b" data-goatcounter-click="madgames/yuja" href="https://nekarose.github.io/yuja/" data-en="Play in browser">웹에서 플레이</a></div>
+      </div>
+    </article>
+    <article class="card" data-g="escape">
       <video src="clip/lasttrain.mp4" poster="img/lasttrain.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
         <h3 data-en="Last Train (Korean only)">막차</h3>
@@ -111,21 +118,29 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
         <div class="btns"><a class="b" data-goatcounter-click="madgames/lasttrain" href="https://nekarose.github.io/lasttrain/" data-en="Play in browser">웹에서 플레이</a></div>
       </div>
     </article>
+    <article class="card" data-g="silly">
+      <video src="clip/jaksim.mp4" poster="img/jaksim.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="t">
+        <h3 data-en="Three-Day Resolution Funeral (Korean only)">작심삼일 장례식장</h3>
+        <p data-en="Pick a New Year's resolution and get its funeral notice for three days later. The page is in Korean.">새해 결심을 고르면 3일 뒤 날짜로 부고장이 나와요. 3일을 넘기면 관에서 부활합니다.</p>
+        <div class="btns"><a class="b" data-goatcounter-click="madgames/jaksim" href="https://nekarose.github.io/jaksim/" data-en="Open in browser">웹에서 해보기</a></div>
+      </div>
+    </article>
   </section>
   <section>
     <h2 data-en="Watch first">아직은 영상으로만</h2>
     <p class="note" data-en="Want to play one of these? Leave a comment on its video. If enough people ask, we'll share a link.">해보고 싶은 게임은 영상에 댓글로 알려 주세요. 많으면 링크를 공개할게요.</p>
-    <article class="card row">
-      <video src="clip/jaguar.mp4" poster="img/jaguar.jpg" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <div class="t"><h3 data-en="Jaguar Hunt">재규어 사냥 게임</h3><p data-en="Stalk through the grass, then sprint.">초원에 숨어 다가가다 단숨에 질주</p>
-      <a class="b v" href="https://www.youtube.com/shorts/SL5AmFkassg" data-en="Watch video">영상 보기</a></div>
-    </article>
-    <article class="card row">
+    <article class="card row" data-g="action">
       <video src="clip/santa.mp4" poster="img/santa.jpg" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t"><h3 data-en="Santa Delivery">산타 배달 게임</h3><p data-en="Fly the sleigh, drop gifts down chimneys.">썰매로 날면서 굴뚝에 선물 던져 넣기</p>
       <a class="b v" href="https://www.youtube.com/shorts/4NZg_WJcfoI" data-en="Watch video">영상 보기</a></div>
     </article>
-    <article class="card row">
+    <article class="card row" data-g="action">
+      <video src="clip/jaguar.mp4" poster="img/jaguar.jpg" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="t"><h3 data-en="Jaguar Hunt">재규어 사냥 게임</h3><p data-en="Stalk through the grass, then sprint.">초원에 숨어 다가가다 단숨에 질주</p>
+      <a class="b v" href="https://www.youtube.com/shorts/SL5AmFkassg" data-en="Watch video">영상 보기</a></div>
+    </article>
+    <article class="card row" data-g="action">
       <video src="clip/zanka.mp4" poster="img/zanka.jpg" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t"><h3 data-en="Zanka">잔화</h3><p data-en="One samurai against a lava demon.">용암 괴물과 맞붙는 사무라이 액션</p>
       <a class="b v" href="https://www.youtube.com/shorts/xYbDF7dSUqs" data-en="Watch video">영상 보기</a></div>
@@ -146,7 +161,17 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
 if (!/^ko\b/i.test(navigator.language || "")) {
   document.documentElement.lang = "en";
   document.querySelectorAll("[data-en]").forEach(function (e) { e.textContent = e.dataset.en; });
+  tabs.setAttribute("aria-label", "Game types");
 }
+// 종류별로 보기. 주소 끝의 #sports 처럼 바로 그 종류를 열 수 있다. 모르는 이름이면 모두 보인다
+function sort(e) {
+  var now = [].find.call(tabs.children, function (a) { return a.hash === location.hash; }) || tabs.firstElementChild, g = now.hash.slice(1);
+  tabs.querySelectorAll("a").forEach(function (a) { if (a === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("[data-g]").forEach(function (c) { c.hidden = g !== "all" && c.dataset.g !== g; });
+  document.querySelectorAll("main>section").forEach(function (s) { s.hidden = !s.querySelector("[data-g]:not([hidden])"); });
+  if (e && tabs.getBoundingClientRect().top <= 0) { tabs.style.position = "static"; tabs.scrollIntoView(); tabs.style.position = ""; }
+}
+tabs.hidden = false; sort(); addEventListener("hashchange", sort);
 // 카드가 반 넘게 보이는 동안만 소리 없이 돈다. 데이터 절약이나 움직임 줄이기를 켠 사람, 재생이 막힌 기기에서는 그림이 그대로 남는다
 if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { threshold: 0.5 });
