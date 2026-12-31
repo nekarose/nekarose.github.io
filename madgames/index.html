@@ -28,7 +28,7 @@ main{max-width:560px;margin:0 auto;padding:28px 16px 48px}
 h2{font-size:27px;margin:0 0 14px}
 section+section{margin-top:40px}
 .card{background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;margin:0 0 22px}
-.card>img{display:block;width:100%;height:auto;object-fit:cover;border-bottom:4px solid var(--ink);background:var(--ink)}
+.card>video{cursor:pointer;display:block;width:100%;height:auto;object-fit:cover;border-bottom:4px solid var(--ink);background:var(--ink)}
 .t{padding:14px 16px 18px}
 h3{font-size:27px;line-height:1.2}
 .t p{margin:5px 0 14px}
@@ -40,14 +40,14 @@ h3{font-size:27px;line-height:1.2}
 .b:active{transform:translate(3px,3px);box-shadow:none}
 a:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .row{display:flex}
-.row>img{width:38%;height:auto;align-self:stretch;border-bottom:0;border-right:4px solid var(--ink)}
+.row>video{width:38%;height:auto;align-self:stretch;border-bottom:0;border-right:4px solid var(--ink)}
 .row .t{flex:1;min-width:0;padding:12px 14px 14px}
 .row h3{font-size:22px}.row p{font-size:15px;margin:3px 0 10px}.row .b{font-size:17px;min-height:44px;padding:6px 14px 3px}
 .note{margin:0 0 16px}
 footer{text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
 footer a{color:var(--ink);font-weight:700;padding:11px 10px}
-@media (min-width:480px){.row>img{width:42%}}
+@media (min-width:480px){.row>video{width:42%}}
 </style></head>
 <body>
 <header>
@@ -59,7 +59,7 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
   <section>
     <h2 data-en="Play now">지금 해볼 수 있는 게임</h2>
     <article class="card">
-      <img src="img/yuja.jpg" width="1024" height="500" alt="">
+      <video src="clip/yuja.mp4" poster="img/yuja.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
         <h3 data-en="Yuja on Wheels">바퀴 달린 유자</h3>
         <p data-en="Roller-skate down a wet seaside road. Grind barriers, jump off ramps and beat your rival to the bottom.">비 갠 바닷가 내리막을 롤러스케이트로 달리는 게임. 분리대를 타고 도약대에서 뛰며 라이벌보다 먼저 내려가세요. 설치 없이 웹에서 바로 할 수 있어요.</p>
@@ -67,7 +67,7 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
       </div>
     </article>
     <article class="card">
-      <img src="img/wondercats.jpg" width="1024" height="500" alt="">
+      <video src="clip/wondercats.mp4" poster="img/wondercats.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
         <h3 data-en="Go! Wondercats (Korean only)">아자! 원더캣츠</h3>
         <p data-en="Be the volleyball coach. Call every serve, attack and block. The menus are in Korean.">서브도 공격도 블로킹도 매번 지시하는 여자 배구 감독 게임. 설치 없이 웹에서 바로 할 수 있어요.</p>
@@ -78,7 +78,7 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
       </div>
     </article>
     <article class="card">
-      <img src="img/shorttrack.jpg" width="1024" height="500" alt="">
+      <video src="clip/shorttrack.mp4" poster="img/shorttrack.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
         <h3 data-en="Short Track (Korean only)">쇼트트랙</h3>
         <p data-en="Pass on the inside, then hold them off. Solo races and a team relay. The menus are in Korean.">인코스로 추월하고, 뒤에서 오면 막는 쇼트트랙 게임. 개인전과 계주를 설치 없이 웹에서 바로 할 수 있어요.</p>
@@ -89,7 +89,7 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
       </div>
     </article>
     <article class="card">
-      <img src="img/raftrush.jpg" width="1024" height="500" alt="">
+      <video src="clip/raftrush.mp4" poster="img/raftrush.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
         <h3 data-en="Raft Rush">Raft Rush: 급류 래프팅</h3>
         <p data-en="Ride a rubber raft down a wild canyon. Try one river in your browser, or get the full game on iPhone.">고무보트로 협곡 급류를 타고 내려가는 래프팅 게임. 웹에서 한 코스를 타 보고, 아이폰에서는 앱으로 즐길 수 있어요.</p>
@@ -100,7 +100,7 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
       </div>
     </article>
     <article class="card">
-      <img src="img/lasttrain.jpg" width="1024" height="500" alt="">
+      <video src="clip/lasttrain.mp4" poster="img/lasttrain.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
         <h3 data-en="Last Train (Korean only)">막차</h3>
         <p data-en="Escape a closed subway station. The puzzles are in Korean.">문 닫힌 지하철역에서 빠져나가는 방탈출 게임. 설치 없이 웹에서 바로 할 수 있어요.</p>
@@ -112,17 +112,17 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
     <h2 data-en="Watch first">아직은 영상으로만</h2>
     <p class="note" data-en="Want to play one of these? Leave a comment on its video. If enough people ask, we'll share a link.">해보고 싶은 게임은 영상에 댓글로 알려 주세요. 많으면 링크를 공개할게요.</p>
     <article class="card row">
-      <img src="img/jaguar.jpg" width="480" height="480" alt="">
+      <video src="clip/jaguar.mp4" poster="img/jaguar.jpg" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t"><h3 data-en="Jaguar Hunt">재규어 사냥 게임</h3><p data-en="Stalk through the grass, then sprint.">초원에 숨어 다가가다 단숨에 질주</p>
       <a class="b v" href="https://www.youtube.com/shorts/SL5AmFkassg" data-en="Watch video">영상 보기</a></div>
     </article>
     <article class="card row">
-      <img src="img/santa.jpg" width="480" height="480" alt="">
+      <video src="clip/santa.mp4" poster="img/santa.jpg" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t"><h3 data-en="Santa Delivery">산타 배달 게임</h3><p data-en="Fly the sleigh, drop gifts down chimneys.">썰매로 날면서 굴뚝에 선물 던져 넣기</p>
       <a class="b v" href="https://www.youtube.com/shorts/4NZg_WJcfoI" data-en="Watch video">영상 보기</a></div>
     </article>
     <article class="card row">
-      <img src="img/zanka.jpg" width="480" height="480" alt="">
+      <video src="clip/zanka.mp4" poster="img/zanka.jpg" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t"><h3 data-en="Zanka">잔화</h3><p data-en="One samurai against a lava demon.">용암 괴물과 맞붙는 사무라이 액션</p>
       <a class="b v" href="https://www.youtube.com/shorts/xYbDF7dSUqs" data-en="Watch video">영상 보기</a></div>
     </article>
@@ -143,6 +143,12 @@ if (!/^ko\b/i.test(navigator.language || "")) {
   document.documentElement.lang = "en";
   document.querySelectorAll("[data-en]").forEach(function (e) { e.textContent = e.dataset.en; });
 }
+// 카드가 반 넘게 보이는 동안만 소리 없이 돈다. 데이터 절약이나 움직임 줄이기를 켠 사람, 재생이 막힌 기기에서는 그림이 그대로 남는다
+if (window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { threshold: 0.5 });
+  document.querySelectorAll(".card>video").forEach(function (v) { seen.observe(v); });
+}
+document.querySelectorAll(".card>video").forEach(function (v) { v.onclick = function () { v.parentNode.querySelector("a").click(); }; });
 // iPhone·iPad(맥으로 표시되지만 터치가 됨)는 App Store 를 먼저
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) raftweb.before(raftapp);
 </script>
