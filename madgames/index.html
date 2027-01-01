@@ -21,6 +21,8 @@ body{background:var(--yellow);color:var(--ink);font:500 16px/1.5 "Gothic A1","Ap
 h1,h2,h3,.b{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;margin:0}
 header{background:radial-gradient(var(--dot) 26%,transparent 28%) 0 0/16px 16px,var(--red);border-bottom:5px solid var(--ink);
  text-align:center;padding:28px 16px 30px}
+header{position:relative}
+#lang{position:absolute;top:12px;right:12px;display:flex;align-items:center;min-height:44px;padding:5px 13px 2px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:400 17px/1 "Black Han Sans","Apple SD Gothic Neo",sans-serif;text-decoration:none}
 header img{width:132px;height:132px;border-radius:50%;border:5px solid var(--ink);display:block;margin:0 auto 14px}
 h1{color:#fff;font-size:clamp(38px,11vw,54px);line-height:1.1;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
 header p{margin:10px 0 0;color:var(--yellow);font-size:21px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
@@ -54,10 +56,12 @@ a:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 footer{text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
 footer a{color:var(--ink);font-weight:700;padding:11px 10px}
+@media (max-width:350px){#lang{right:8px;padding:5px 7px 2px;font-size:15px}}
 @media (min-width:480px){.row>video{width:42%}}
 </style></head>
 <body>
 <header>
+  <a id="lang" href="?lang=en" lang="en">English</a>
   <img src="img/logo.png" width="132" height="132" alt="">
   <h1 data-en="Mad Game Lab">미친 게임 기획실</h1>
   <p class="h" style="font-family:'Black Han Sans',sans-serif" data-en="No plan. Just build it.">계획 없음. 일단 만들고 봄.</p>
@@ -72,8 +76,8 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
     <article class="card" data-g="sports">
       <video src="clip/shorttrack.mp4" poster="img/shorttrack.jpg" width="1024" height="500" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="t">
-        <h3 data-en="Short Track (Korean only)">쇼트트랙</h3>
-        <p data-en="Pass on the inside, then hold them off. Solo races and a team relay. The menus are in Korean.">인코스로 추월하고, 뒤에서 오면 막는 쇼트트랙 게임. 개인전과 계주를 설치 없이 웹에서 바로 할 수 있어요.</p>
+        <h3 data-en="Short Track">쇼트트랙</h3>
+        <p data-en="Pass on the inside, then hold them off. Solo races and a team relay, right in your browser.">인코스로 추월하고, 뒤에서 오면 막는 쇼트트랙 게임. 개인전과 계주를 설치 없이 웹에서 바로 할 수 있어요.</p>
         <div class="btns">
           <a class="b" data-goatcounter-click="madgames/shorttrack" href="https://nekarose.github.io/shorttrack/" data-en="Play in browser">웹에서 플레이</a>
           <a class="b v" href="https://www.youtube.com/shorts/twcFxeKidTY" data-en="Watch video">영상 보기</a>
@@ -166,11 +170,16 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
   </nav>
 </footer>
 <script>
-if (!/^ko\b/i.test(navigator.language || "")) {
-  document.documentElement.lang = "en";
+// 언어: 주소의 ?lang=ko|en 이 먼저, 없으면 기기 언어
+var pick = (/[?&]lang=(ko|en)\b/.exec(location.search) || [])[1];
+if (pick ? pick === "en" : !/^ko\b/i.test(navigator.language || "")) {
+  document.documentElement.lang = "en"; document.title = "Mad Game Lab";
+  lang.textContent = "한국어"; lang.lang = "ko"; lang.search = "?lang=ko";
   document.querySelectorAll("[data-en]").forEach(function (e) { e.textContent = e.dataset.en; });
   tabs.setAttribute("aria-label", "Game types");
 }
+// 단추로 고른 언어는 게임에도 넘긴다
+if (pick) document.querySelectorAll('a.b[href^="https://nekarose.github.io/"]').forEach(function (a) { a.search = "?lang=" + pick; });
 // 종류별로 보기. 주소 끝의 #sports 처럼 바로 그 종류를 열 수 있다. 모르는 이름이면 모두 보인다
 function sort(e) {
   var now = [].find.call(tabs.children, function (a) { return a.hash === location.hash; }) || tabs.firstElementChild, g = now.hash.slice(1);
