@@ -49,6 +49,8 @@ a:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .guide{display:flex;align-items:center;gap:14px;background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:10px;margin:0 0 32px;color:var(--ink);text-decoration:none}
 .guide img{width:84px;height:84px;object-fit:cover;object-position:60% 30%;border:3px solid var(--ink);border-radius:12px;flex:none}
 .guide b{display:block;font:400 24px/1.2 "Black Han Sans","Apple SD Gothic Neo",sans-serif}.guide span{min-width:0}.guide:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+/* 새로 나온 게임: 새 게임을 올리면 주소·그림·이름 세 곳만 바꾼다 */
+.guide.new{background:var(--ink);color:#fff;margin-bottom:20px;box-shadow:6px 6px 0 var(--red)}.guide.new img{width:116px;object-position:100% 50%}.guide.new i{color:var(--yellow);font-weight:700}
 [hidden]{display:none!important}
 .tabs{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;background:var(--yellow);margin:0 -16px 18px;padding:10px 16px}
 .tabs a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 5px 2px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:400 17px/1 "Black Han Sans","Apple SD Gothic Neo",sans-serif;text-decoration:none}
@@ -67,6 +69,7 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
   <p class="h" style="font-family:'Black Han Sans',sans-serif" data-en="No plan. Just build it.">계획 없음. 일단 만들고 봄.</p>
 </header>
 <main>
+  <a class="guide new" data-goatcounter-click="madgames/new-paengi" data-goatcounter-title="새로 나온 게임" href="https://nekarose.github.io/paengi/"><img src="img/paengi.jpg" width="116" height="84" alt=""><span><i style="font-style:normal" data-en="New game">새로 나온 게임</i><b data-en="Top vs Earth">팽이 대 지구</b><i style="font-style:normal" data-en="Tap to play now">눌러서 바로 플레이</i></span></a>
   <a class="guide" data-goatcounter-click="madgames/character" href="character/"><img src="character/img/new.jpg" width="84" height="84" alt=""><span><b data-en="Make a 3D game character">게임 캐릭터 따라 만들기</b><i style="font-style:normal" data-en="Six copy-and-paste prompts (in Korean)">복사해서 쓰는 요청문 6개</i></span></a>
   <nav class="tabs" id="tabs" aria-label="게임 종류" hidden>
     <a href="#all" data-en="All">전체</a><a href="#sports" data-en="Sports">스포츠</a><a href="#action" data-en="Action">액션</a><a href="#escape" data-en="Escape">방탈출</a><a href="#silly" data-en="Silly">병맛</a>
@@ -179,7 +182,7 @@ if (pick ? pick === "en" : !/^ko\b/i.test(navigator.language || "")) {
   tabs.setAttribute("aria-label", "Game types");
 }
 // 단추로 고른 언어는 게임에도 넘긴다
-if (pick) document.querySelectorAll('a.b[href^="https://nekarose.github.io/"]').forEach(function (a) { a.search = "?lang=" + pick; });
+if (pick) document.querySelectorAll('a.b[href^="https://nekarose.github.io/"],.new').forEach(function (a) { a.search = "?lang=" + pick; });
 // 종류별로 보기. 주소 끝의 #sports 처럼 바로 그 종류를 열 수 있다. 모르는 이름이면 모두 보인다
 function sort(e) {
   var now = [].find.call(tabs.children, function (a) { return a.hash === location.hash; }) || tabs.firstElementChild, g = now.hash.slice(1);
