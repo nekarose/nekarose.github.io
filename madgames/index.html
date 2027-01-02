@@ -93,8 +93,8 @@ footer a{color:var(--ink);font-weight:700;padding:11px 10px}
         <h3 data-en="Raft Rush">Raft Rush: 급류 래프팅</h3>
         <p data-en="Ride a rubber raft down a wild canyon. Try one river in your browser, or get the full game on iPhone.">고무보트로 협곡 급류를 타고 내려가는 래프팅 게임. 웹에서 한 코스를 타 보고, 아이폰에서는 앱으로 즐길 수 있어요.</p>
         <div class="btns">
-          <a class="b" id="raftweb" data-goatcounter-click="madgames/raftrush-web" href="https://nekarose.github.io/gyeokryu-site/play/" data-en="Play in browser">웹에서 체험하기</a>
-          <a class="b app" id="raftapp" data-goatcounter-click="madgames/raftrush-appstore" href="https://apps.apple.com/app/id6852004607">App Store</a>
+          <a class="b app" data-goatcounter-click="madgames/raftrush-appstore" href="https://apps.apple.com/app/id6852004607">App Store</a>
+          <a class="b" data-goatcounter-click="madgames/raftrush-web" href="https://nekarose.github.io/gyeokryu-site/play/" data-en="Play in browser">웹에서 체험하기</a>
         </div>
       </div>
     </article>
@@ -206,8 +206,6 @@ if (window.IntersectionObserver && !(navigator.connection && navigator.connectio
   document.querySelectorAll(".card>video").forEach(function (v) { seen.observe(v); });
 }
 document.querySelectorAll(".card>video").forEach(function (v) { v.onclick = function () { v.parentNode.querySelector("a").click(); }; });
-// iPhone·iPad(맥으로 표시되지만 터치가 됨)는 App Store 를 먼저
-if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) raftweb.before(raftapp);
 </script>
 <script data-goatcounter="https://nekarose.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
