@@ -4,6 +4,7 @@
 //   CrazyGames 같은 포털판에는 넣지 않는다(교차 홍보 금지).
 (() => {
   const ROOT = 'https://nekarose.github.io/', GAMES = [ // 보여 줄 순서. ko: 한국어만 되는 게임(영어 화면에서는 뺀다)
+    { id: 'dreamtram', name: '꿈길 전차', en: 'Dream Tram' },
     { id: 'yuja', name: '바퀴 달린 유자', en: 'Yuja on Wheels' },
     { id: 'wondercats', name: '아자! 원더캣츠', ko: 1 },
     { id: 'raftrush', name: 'Raft Rush', en: 'Raft Rush', at: 'gyeokryu-site/play/' },
